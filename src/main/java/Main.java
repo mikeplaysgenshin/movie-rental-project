@@ -1,55 +1,29 @@
 import java.util.Scanner;
 class Main{
-    public static void main(String[] args){
-      String [ ] [ ] countries = { { "Jamaica", "St. Vincent", "Grenada", "St. Lucia", "Argentina" },{ "India", "China" , "Brazil", "St. Martin", "Tobago"}, {"Colombia", "Barbados", " Martinique",  "Guyana", "Chile"}};
-      //for each loop
-      for(String []row: countries){
-        for(String country: row){
-           System.out.print(country+" ");
-        }
-        System.out.println();
-      }
-      //for loop row major order
-      System.out.println("row major order");
-      for(int i = 0; i < 3; i++){
-        for(int j = 0; j < 5; j++){
-          System.out.print(countries[j][i]+" ");
-        } 
-        System.out.println();
-      }
-      //for loop conlumn major order
-      System.out.println("Column Major Order");
-      for(int j = 0; j < 5; j++){
-        for(int i = 0; i < 5; i++){
-          System.out.print(countries[j][i]+" ");
-        }
-        System.out.println();
+  public static int lateFees=0;
+    public static int lateFeesOwed(Rental rentals){
+     latefees+=rentals.getLateFee(); 
     }
-      System.out.println("Countries that start with St.");
-      for(int j = 0; j < 5; j++){
-          for(int i = 0; i < 5; i++){
-            if(countries[j][i].startsWith("St.")){
-            System.out.println(countries[j][i]+" ");
-          }
-          }
-         System.out.println();
+    public static void main(String[] args){
+      Movie[] movielist=new Movie[5];
+      movielist[0]=new Action("Die Hard","1245","PG","Joel Silver and Lawrence Gordon");
+      movielist[1]=new Movie("A Beautiful Mind","1246","PG-13","Ron Howard","Thriller");
+      movielist[2]=new Movie("Avatar","1247","PG","James cameron","Science Fiction");
+      movielist[3]=new drama("Hamilton","1248","PG-13"," Walt Disney Pictures, 5000 Broadway Productions, RadicalMedia, Nevis");
+      movielist[4]=new comedy("Oceans 11","1249","G","Steven Soderburgh");
+      Rental[] rentals=new Rental[5];
+      for(int i=0;i<5;i++){
+        System.out.println("Name: "+movielist[i].getTitle()+" "+"ID: "+movielist[i].getIDnum()+" "+"Genre: "+movielist[i].getGenre()+" "+"Producer: "+movielist[i].getProducer()+" "+"MPAA Rating: "+movielist[i].getMPAArating());
       }
-      Scanner scan=new Scanner(System.in);
-      System.out.println("Enter the initial letter of the country you want to search for");
-      String initletter=scan.nextLine();
-      int foundcountries=0;
-      System.out.println("Countries that start with "+initletter);
-      for(int i = 0; i < 3; i++){
-        for(int j = 0; j < 5; j++){
-          if(countries[j][i].startsWith(initletter)){
-          System.out.print(countries[j][i]+" ");
-            foundcountries++;
-        } 
-        }
-        System.out.println();
+      //Movie theMovie, int theDaysLate,int thecustomerID, int theMovieID
+      rentals[0]=new Rental(movielist[3],2,4560,1248);
+      rentals[1]=new Rental(movielist[2],5,1239,1247);
+      rentals[2]=new Rental(movielist[1],7,7311,1246);
+      rentals[3]=new Rental(movielist[0],1,4567,1245);
+      rentals[4]=new Rental(movielist[4],0,4566,1249);
+      for(int i=0;i<5;i++){
+        lateFeesOwed(rentals[i]);
       }
-      if(foundcountries==0){
-        System.out.println("No countries found with the initial letter "+initletter);
-      }
-}
+      System.out.println("Late Fees Owed: "+lateFees);
+    }
 }
